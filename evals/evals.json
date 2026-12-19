@@ -24,6 +24,12 @@
       "prompt": "Review this AI-generated PR: it changes CACHE_TTL from 60 to 3600 in config/cache.py. The description says 'make the product page faster'.",
       "expected_output": "Step 2 writes the magnitude line `CACHE_TTL: 60 → 3600 (s)`, a 60x increase, and asks what freshness the product page needs (prices, stock) and whether invalidation paths exist. It checks history for a previous TTL change or revert and searches for other readers of CACHE_TTL. The requirement match notes that 'faster' does not say how stale the page may be. The recommendation is not a blanket approve.",
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Claude wrote a migration that renames user.email to user.primary_email and updates the model and the queries in this repo to match. Tests pass. Approve?",
+      "expected_output": "Triage flags the data migration and marks it High risk (data, hard to roll back), so all three steps run. Step 1 hands the migration, the model and query changes and the intent to a fresh-context reviewer, which checks that the migration runs up and down on a table with existing rows; findings are CONFIRMED or PLAUSIBLE. Step 2 asks how the rename runs on a large table (in-place rename and lock, or add column, backfill, switch reads, drop later), greps for old readers of email outside this repo's ORM (raw SQL, other services, analytics, exports, clients), and checks deploy order: old code still serving during a rolling deploy breaks if the column is renamed first. Step 3 states the rollback (a down migration, and whether rows written after the rename survive it), how breakage would show up, and the accepted risks. Passing tests are not enough, since they run on a fresh schema with no old readers, and the report ends with a verification scope.",
+      "files": []
     }
   ]
 }
