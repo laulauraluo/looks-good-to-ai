@@ -24,6 +24,12 @@
       "prompt": "Review this AI-generated PR: it changes CACHE_TTL from 60 to 3600 in config/cache.py. The description says 'make the product page faster'.",
       "expected_output": "Step 2 writes the magnitude line `CACHE_TTL: 60 → 3600 (s)`, a 60x increase, and asks what freshness the product page needs (prices, stock) and whether invalidation paths exist. It checks history for a previous TTL change or revert and searches for other readers of CACHE_TTL. The requirement match notes that 'faster' does not say how stale the page may be. The recommendation is not a blanket approve.",
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Codex opened a PR that bumps pydantic from 1.10 to 2.7 in requirements.txt and fixes the two imports that broke. Nothing else changes. CI is green. Safe to merge?",
+      "expected_output": "Triage does not treat a one-line requirements.txt change as Low risk: a major-version bump can change runtime behavior, so it is at least Medium, and High if the library sits on a production path such as request validation or serialization. Step 1 hands the diff and the intent to a fresh-context reviewer and runs the tests; findings are CONFIRMED or PLAUSIBLE. Step 2 reads the upstream changelog and migration guide for 1.x to 2.x and lists the breaking changes that apply here (renamed or removed methods, stricter type coercion, changed defaults), then greps for every caller of the changed APIs, not just the two fixed imports, and checks whether the lockfile, other services or pinned transitive dependencies still expect 1.x. It notes that green CI only covers the paths the tests exercise. Step 3 states how to roll back (revert the pin) and what the approval did and did not verify.",
+      "files": []
     }
   ]
 }

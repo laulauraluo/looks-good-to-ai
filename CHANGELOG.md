@@ -7,6 +7,7 @@ All notable changes to Looks Good to AI (formerly AI Code Review Triage) are rec
 ### Added
 
 - A real-PR example: [LightBulb #413](examples/lightbulb-real-pr.md), a Copilot change reverted eight months after merge, reviewed blind with the skill.
+- An eval case for a dependency bump across a major version: triage does not tier it Low, and Step 2 reads the upstream changelog and checks callers of the changed API.
 
 ### Changed
 
