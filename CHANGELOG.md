@@ -7,6 +7,7 @@ All notable changes to Looks Good to AI (formerly AI Code Review Triage) are rec
 ### Added
 
 - A real-PR example: [LightBulb #413](examples/lightbulb-real-pr.md), a Copilot change reverted eight months after merge, reviewed blind with the skill.
+- An eval case for a database migration PR (renaming a column): triage tiers it High, and the expected output names the checks for backfill, rollback, old readers of the column and deploy order.
 
 ### Changed
 
